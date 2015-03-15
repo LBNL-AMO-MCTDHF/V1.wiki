@@ -1,0 +1,30 @@
+
+Very simple git guide.  Comprehensive including administrator commands (please help DJH)
+
+git init
+
+git status
+
+git add --all .
+
+  --all is important, right?
+
+export gitname=https://github.com/LBNL-AMO-MCTDHF
+
+export gitrepo=https://github.com/LBNL-AMO-MCTDHF/V1.0BETA.030315.INTELFFT
+
+git clone $gitrepo
+
+git pull $gitrepo
+
+  OPTIONS??
+
+git pull $gitname/More-Examples
+
+git push $gitrepo
+
+HOW DO I CHECK WHETHER OR NOT THE VERSION ON DISK IS UP-TO-DATE WITH GITHUB?  JUST CHECK, NO PULL.
+
+   git diff something-or-other whatnot heckIfIknow
+
+
