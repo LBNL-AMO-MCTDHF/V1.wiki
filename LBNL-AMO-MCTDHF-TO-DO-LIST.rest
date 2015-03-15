@@ -1,0 +1,42 @@
+
+.::
+
+*     ***\    *              *     *     *   ***
+*     *   *   *             * *    **   **  *   *
+*     ***<    *     ----   *   *   * * * *  *   *
+*     *   *   *            *****   *  *  *  *   *
+****  ***/    ****        *     *  *     *   ***
+
+TO-DO::
+
+Ordered wrt importance, most important first::
+
+1) SINC DVR COMPLEX STRETCHING / SCALING !!!::
+
+2) INTEL 3D MPI FFT !!!!  NEED TO UNDERSTAND AND OWN THE WRAPPERS!!!::
+
+3) BATCH FFT SINC DVR::
+
+4) NON-CUBE SINC DVR::
+
+5) Interpolation for sinc dvr -- read orbitals of one resolution for a calculation using another resolution::
+
+6) Restore quadratic option for orbitals, quadspfs() in quad.f90. . . why am I bold italic::  
+    improvedquadflags 1,2,3 a-vector, orbitals, or both.. now just 1::
+
+7) Unit testing program::
+    a .f90 program compiled along with chmctdhf_XXX, chunittest_sinc punittest_atom, etc. perhaps::
+    That's my thinking -- DJH::
+
+8) Test suite::
+    small examples, actual MCTDHF calculations, and automated check of the results::
+
+9) Povray sinc dvr::
+
+10) Scalar terms in reduced hamiltonian::
+   This will allow::
+   A) an alternative to improvednatflag, improvedfockflag or something::
+   B) ummm something else I forget::
+
+
+
