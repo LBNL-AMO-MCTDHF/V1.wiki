@@ -1,4 +1,12 @@
 
 
-http://nvie.com/posts/a-successful-git-branching-model/
+A successful branching model:
+
+   http://nvie.com/posts/a-successful-git-branching-model/
+
+
+Merge versus rebase:
+
+   http://git-scm.com/book/en/v2/Git-Branching-Rebasing
+
 
