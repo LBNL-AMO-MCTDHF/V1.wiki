@@ -27,7 +27,8 @@ Ordered wrt importance, most important first::
 
 7) Unit testing program::
 
-    a .f90 program compiled along with chmctdhf_XXX, chunittest_sinc punittest_atom, etc. perhaps::
+    a .f90 program compiled along with chmctdhf_XXX, 
+    chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH::
 
 8) Test suite::
