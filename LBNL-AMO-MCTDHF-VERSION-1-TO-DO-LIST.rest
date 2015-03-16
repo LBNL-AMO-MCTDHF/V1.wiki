@@ -29,7 +29,7 @@ Ordered wrt importance, most important first::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
-    That's my thinking -- DJH::
+    That's my thinking -- DJH
 
 8) Test suite::
 
