@@ -41,8 +41,8 @@ Ordered wrt importance, most important first::
 10) Scalar terms in reduced Hamiltonian::
 
    This will allow
-   A) an alternative to improvednatflag, improvedfockflag or something
-   B) ummm something else I forget
+   -an alternative to improvednatflag, improvedfockflag or something
+   -ummm something else I forget
 
 
 
