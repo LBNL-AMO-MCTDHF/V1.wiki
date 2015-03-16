@@ -1,11 +1,11 @@
 
 .::
 
-*     ***\    *              *     *     *   ***
-*     *   *   *             * *    **   **  *   *
-*     ***<    *     ----   *   *   * * * *  *   *
-*     *   *   *            *****   *  *  *  *   *
-****  ***/    ****        *     *  *     *   ***
+*     ***\   *   *  *              *     *     *   ***       *
+*     *   *  **  *  *             * *    **   **  *   *      *
+*     ***<   * * *  *     ----   *   *   * * * *  *   * ---- *
+*     *   *  *  **  *            *****   *  *  *  *   *      *
+****  ***/   *   *  *****        *   *   *     *   ***       *
 
 TO-DO:  These are BIG-PICTURE or DIFFICULT to-do items.  Smaller or easier things go in issues.  But some may appear in both places, here, wiki TO-DO list AND issues.  Does that sound good?::
 
