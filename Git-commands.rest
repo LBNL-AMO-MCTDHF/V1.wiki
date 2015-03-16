@@ -25,7 +25,7 @@ Create mirror
 
    cd V1.0BETA.030315.INTELFFT 
 
-   git push --mirror $gitname/EMPTYRE
+   git push --mirror $gitname/EMPTYREPO-ALREADYCREATED
 
 git pull $gitname/More-Examples
 
