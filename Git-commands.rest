@@ -19,6 +19,8 @@ git pull $gitrepo
 
   OPTIONS??
 
+git pull --mirror $gitrepo; cd V1.0BETA.030315.INTELFFT; git push --mirror $gitname/EMPTYRE
+
 git pull $gitname/More-Examples
 
 git push $gitrepo
