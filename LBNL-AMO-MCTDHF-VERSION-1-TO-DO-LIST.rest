@@ -42,7 +42,7 @@ Ordered wrt importance, most important first::
 
    This will allow
    -an alternative to improvednatflag, improvedfockflag or something
-   -ummm something else I forget::
+   -ummm something else I forget
 
 .::
 
