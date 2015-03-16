@@ -19,6 +19,8 @@ git pull $gitrepo
 
   OPTIONS??
 
+git tag -a v1.4 -m 'my version 1.4'
+
 Create mirror (why would you do this... fork instead right)
 
    git pull --mirror $gitrepo
