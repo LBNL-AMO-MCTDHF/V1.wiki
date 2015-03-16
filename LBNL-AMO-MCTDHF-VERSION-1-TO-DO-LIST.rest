@@ -23,7 +23,7 @@ Ordered wrt importance, most important first::
 
 6) Restore quadratic option for orbitals, quadspfs() in quad.f90::  
 
-    improvedquadflags 1,2,3 a-vector, orbitals, or both.. now just 1::
+    improvedquadflags 1,2,3 a-vector, orbitals, or both.. now just 1
 
 7) Unit testing program::
 
@@ -33,14 +33,16 @@ Ordered wrt importance, most important first::
 
 8) Test suite::
 
-    small examples, actual MCTDHF calculations, and automated check of the results::
+    small examples, actual MCTDHF calculations, 
+    and automated check of the results
 
 9) Povray sinc dvr: goes along with (5), interpolation::
 
-10) Scalar terms in reduced hamiltonian::
-   This will allow::
-   A) an alternative to improvednatflag, improvedfockflag or something::
-   B) ummm something else I forget::
+10) Scalar terms in reduced Hamiltonian::
+
+   This will allow
+   A) an alternative to improvednatflag, improvedfockflag or something
+   B) ummm something else I forget
 
 
 
