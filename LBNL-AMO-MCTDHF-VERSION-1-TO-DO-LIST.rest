@@ -7,21 +7,21 @@
 *     *   *  *  **  *            *****   *  *  *  *   *      *
 ****  ***/   *   *  *****        *   *   *     *   ***       *
 
-TO-DO:  These are BIG-PICTURE or DIFFICULT to-do items.  Smaller or easier things go in issues.  But some may appear in both places, here, wiki TO-DO list AND issues.  Does that sound good?::
+TO-DO:  These are BIG-PICTURE or DIFFICULT to-do items.  Smaller or easier things go in issues.  But some may appear in both places, here, wiki TO-DO list AND issues.  Does that sound good?
 
-Ordered wrt importance, most important first::
+Ordered wrt importance, most important first
 
-1) SINC DVR COMPLEX STRETCHING / SCALING !!!::
+1) SINC DVR COMPLEX STRETCHING / SCALING !!!
 
 2) INTEL 3D MPI FFT !!!!
 
-3) BATCH FFT SINC DVR::  XXX DONE
+3) BATCH FFT SINC DVR     XXX DONE
 
 4) NON-CUBE SINC DVR
 
-5) Interpolation for sinc dvr -- read orbitals of one resolution for a calculation using another resolution::
+5) Interpolation for sinc dvr -- read orbitals of one resolution for a calculation using another resolution
 
-6) Restore quadratic option for orbitals, quadspfs() in quad.f90::  
+6) Restore quadratic option for orbitals, quadspfs() in quad.f90
 
     improvedquadflags 1,2,3 a-vector, orbitals, or both.. now just 1
 
