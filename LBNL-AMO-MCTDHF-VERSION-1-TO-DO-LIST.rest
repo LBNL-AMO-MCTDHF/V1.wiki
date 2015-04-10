@@ -13,11 +13,11 @@ Ordered wrt importance, most important first::
 
 1) SINC DVR COMPLEX STRETCHING / SCALING !!!::
 
-2) INTEL 3D MPI FFT !!!!  NEED TO UNDERSTAND AND OWN THE WRAPPERS!!!::
+2) INTEL 3D MPI FFT !!!!
 
 3) BATCH FFT SINC DVR::  XXX DONE
 
-4) NON-CUBE SINC DVR::
+4) NON-CUBE SINC DVR
 
 5) Interpolation for sinc dvr -- read orbitals of one resolution for a calculation using another resolution::
 
