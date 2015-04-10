@@ -1,4 +1,6 @@
 
+RUNNING THE CODE ON SUPERCOMPUTERS: BE SURE TO USE THE ARGUMENTS TO MPIRUN OR APRUN THAT PERTAIN TO PROCESS/THREAD AFFINITY ! ! ! !
+
 Lawrencium 
 
 Option 1)
@@ -29,7 +31,7 @@ see
 
 https://www.nersc.gov/users/computational-systems/edison/running-jobs/using-openmp-with-mpi/
 
-WHAT DJH IS DOING, for example:
+WHAT DJH IS DOING, for example: setting OMP_NUM_THREADS just in case it matters, haven't checked
 
 HOPPER
 
