@@ -15,7 +15,7 @@ Ordered wrt importance, most important first::
 
 2) INTEL 3D MPI FFT !!!!  NEED TO UNDERSTAND AND OWN THE WRAPPERS!!!::
 
-3) BATCH FFT SINC DVR::
+3) BATCH FFT SINC DVR::  XXX DONE
 
 4) NON-CUBE SINC DVR::
 
