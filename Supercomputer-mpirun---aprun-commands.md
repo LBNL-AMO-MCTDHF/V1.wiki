@@ -19,5 +19,11 @@ due to MPI time
 
 
 
+  ********   NERSC   *********
+
+ON NERSC, CODES NOW ARE BACK TO ALL OPENMP (HOPPER, CARVER, EDISON)
+
+I probably don't know how to do either OpenMP or vectorization the best way.  I have not investigated hyerthreading.
+
 
 
