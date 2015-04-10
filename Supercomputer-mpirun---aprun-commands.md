@@ -25,7 +25,7 @@ due to MPI time
 
 ON NERSC, CODES NOW ARE BACK TO ALL OPENMP (HOPPER, CARVER, EDISON)
 
-I probably don't know how to do either OpenMP or vectorization the best way.  I have not investigated hyperthreading.  However I verified on Hopper and Edison that -openmp definitely helps a lot versus -parallel.
+I probably don't know how to do either OpenMP or vectorization the best way.  I have not investigated hyperthreading.  However I verified on Hopper and Edison that -openmp definitely helps a lot versus -parallel.  Perhaps this is not surprising, since I don't have any vectorization directives in the code to help the compiler.
 
 see 
 
