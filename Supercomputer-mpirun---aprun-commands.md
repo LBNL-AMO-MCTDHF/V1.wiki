@@ -5,16 +5,14 @@ Lawrencium
 
 Option 1)
 
-WITHOUT setting OMP_NUM_THREADS
+Is setting OMP_NUM_THREADS necessary?  I do it, but doesn't seem to affect things, with the arguments to mpirun supplied; perhaps redundant.
 
-(openmp runs a little bit faster)
-
-mpirun  -n 25 -npernode 2 --bind-to-core --bysocket --cpus-per-proc 9 --report-bindings chmctdhf_sinc.openmp Inp=myinp.inp Debug=42
-
+export OMP_NUM_THREADS=9
 mpirun  -n 25 -npernode 2 --bind-to-core --bysocket --cpus-per-proc 9 --report-bindings chmctdhf_sinc Inp=myinp.inp Debug=42
 
 better than
 
+export OMP_NUM_THREADS=1
 mpirun  -n 225 -npernode 18 --bind-to-core --bysocket --cpus-per-proc 1 --report-bindings chmctdhf_sinc Inp=myinp.inp Debug=42
 
 due to MPI time
