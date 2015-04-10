@@ -36,6 +36,7 @@ WHAT DJH IS DOING, for example: setting OMP_NUM_THREADS just in case it matters,
 HOPPER
 
 export OMP_NUM_THREADS=5
+
 aprun  -n 27 -d 5 -S 1 -ss -cc numa_node chmctdhf_sinc.openmp Inp=Input.Inp.States
 
 EDISON
@@ -43,6 +44,7 @@ EDISON
 [edison07 07:18:30 Methane.states.0.098738535.297pts]more RUNME.BAT.EDISON
 
 export OMP_NUM_THREADS=9
+
 aprun  -n 99 -d 9 -S 1 -ss -cc numa_node chmctdhf_sinc Inp=Input.Inp.States |tee Outs/Out.states
 
 
