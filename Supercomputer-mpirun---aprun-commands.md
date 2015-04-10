@@ -23,7 +23,27 @@ due to MPI time
 
 ON NERSC, CODES NOW ARE BACK TO ALL OPENMP (HOPPER, CARVER, EDISON)
 
-I probably don't know how to do either OpenMP or vectorization the best way.  I have not investigated hyerthreading.
+I probably don't know how to do either OpenMP or vectorization the best way.  I have not investigated hyperthreading.  However I verified on Hopper and Edison that -openmp definitely helps a lot versus -parallel.
+
+see 
+
+https://www.nersc.gov/users/computational-systems/edison/running-jobs/using-openmp-with-mpi/
+
+WHAT DJH IS DOING, for example:
+
+HOPPER
+
+export OMP_NUM_THREADS=5
+aprun  -n 27 -d 5 -S 1 -ss -cc numa_node chmctdhf_sinc.openmp Inp=Input.Inp.States
+
+EDISON
+
+[edison07 07:18:30 Methane.states.0.098738535.297pts]more RUNME.BAT.EDISON
+
+export OMP_NUM_THREADS=9
+aprun  -n 99 -d 9 -S 1 -ss -cc numa_node chmctdhf_sinc Inp=Input.Inp.States |tee Outs/Out.states
+
+
 
 
 
