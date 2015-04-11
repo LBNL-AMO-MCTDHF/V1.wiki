@@ -35,6 +35,12 @@ Ordered wrt importance, most important first
     This will allow an alternative to improvednatflag, improvedfockflag or something
     ummm something else I forget
 
+11)  OpenMP DGMRES::
+
+    put OpenMP directives in dgmres.f, dgmres-parallel.f, or others as appropriate
+
+
+
 
 
 
