@@ -15,15 +15,7 @@ Ordered wrt importance, most important first
 
 2) INTEL 3D MPI FFT !!!!
 
-3) BATCH FFT SINC DVR     XXX DONE
-
 4) NON-CUBE SINC DVR
-
-5) Interpolation for sinc dvr -- read orbitals of one resolution for a calculation using another resolution
-
-6) Restore quadratic option for orbitals, quadspfs() in quad.f90  XXXXX DONE DONE DONE::
-
-    improvedquadflags 1,2,3 a-vector, orbitals, or both.. now just 1
 
 7) Unit testing program::
 
