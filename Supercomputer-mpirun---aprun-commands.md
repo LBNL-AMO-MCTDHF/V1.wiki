@@ -25,9 +25,11 @@ ON NERSC, CODES NOW ARE BACK TO ALL OPENMP (HOPPER, CARVER, EDISON)
 
 I probably don't know how to do either OpenMP or vectorization the best way.  I have not investigated hyperthreading.  However I verified on Hopper and Edison that -openmp definitely helps a lot versus -parallel.  Perhaps this is not surprising, since I don't have any vectorization directives in the code to help the compiler.
 
-see 
+see e.g.
 
 https://www.nersc.gov/users/computational-systems/edison/running-jobs/using-openmp-with-mpi/
+
+https://www.nersc.gov/users/computational-systems/hopper/running-jobs/using-openmp-with-mpi/
 
 WHAT DJH IS DOING, for example: setting OMP_NUM_THREADS just in case it matters, haven't checked
 
