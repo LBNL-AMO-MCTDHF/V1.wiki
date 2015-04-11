@@ -21,7 +21,7 @@ Ordered wrt importance, most important first
 
 5) Interpolation for sinc dvr -- read orbitals of one resolution for a calculation using another resolution
 
-6) Restore quadratic option for orbitals, quadspfs() in quad.f90::
+6) Restore quadratic option for orbitals, quadspfs() in quad.f90  XXXXX DONE DONE DONE::
 
     improvedquadflags 1,2,3 a-vector, orbitals, or both.. now just 1
 
