@@ -13,7 +13,7 @@ Ordered wrt importance, most important first
 
 1) SINC DVR COMPLEX STRETCHING / SCALING !!!
 
-2) INTEL 3D MPI FFT !!!!  Or homebrew Intel 3D FFT + MPI Cooley-Tukey in z direction
+2) INTEL 3D MPI FFT !!!!  Or homebrew Intel 3D FFT + MPI Cooley-Tukey in z direction.  As opposed to 3x(Intel 1D FFT, all-to-all permutation of indices).
 
 4) NON-CUBE SINC DVR
 
