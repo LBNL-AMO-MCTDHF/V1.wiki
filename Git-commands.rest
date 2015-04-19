@@ -11,11 +11,9 @@ git add --all .
 
 export gitname=https://github.com/LBNL-AMO-MCTDHF
 
-export gitrepo=https://github.com/LBNL-AMO-MCTDHF/V1.0BETA.030315.INTELFFT
+git clone $gitname/V1.00
 
-git clone $gitrepo
-
-git pull $gitrepo
+git pull $gitname/V1.00
 
   OPTIONS??
 
@@ -23,15 +21,15 @@ git tag -a v1.4 -m 'my version 1.4'
 
 Create mirror (why would you do this... fork instead right)
 
-   git pull --mirror $gitrepo
+   git pull --mirror $gitname/V1.00
 
-   cd V1.0BETA.030315.INTELFFT 
+   cd V1.00
 
    git push --mirror $gitname/EMPTYREPO-ALREADYCREATED
 
 git pull $gitname/More-Examples
 
-git push $gitrepo
+git push $gitname/V1.00
 
 HOW DO I CHECK WHETHER OR NOT THE VERSION ON DISK IS UP-TO-DATE WITH GITHUB?  JUST CHECK, NO PULL.
 
