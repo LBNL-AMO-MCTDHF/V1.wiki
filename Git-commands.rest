@@ -31,6 +31,9 @@ git pull $gitname/More-Examples
 
 git push $gitname/V1.00
 
+git push --tags $gitname/V1.00
+   (must push code and tags separately it seems)
+
 HOW DO I CHECK WHETHER OR NOT THE VERSION ON DISK IS UP-TO-DATE WITH GITHUB?  JUST CHECK, NO PULL.
 
    git diff something-or-other whatnot heckIfIknow
