@@ -11,11 +11,19 @@ git add --all .
 
 export gitname=https://github.com/LBNL-AMO-MCTDHF
 
+git commit -m "commit messaqahe with typo"
+
+git commit --amend -m "commit message"
+
+git push $gitname/V1.00
+
 git clone $gitname/V1.00
 
 git pull $gitname/V1.00
 
-  OPTIONS??
+git pull -f $gitname/V1.00
+  
+  pull even if your copy is ahead
 
 git tag -a v1.4 -m 'my version 1.4'
 
