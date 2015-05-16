@@ -15,6 +15,12 @@ git commit -m "commit messaqahe with typo"
 
 git commit --amend -m "commit message"
 
+git reset --soft HEAD~1   
+
+regarding reset command, which undoes the last commit, see
+
+http://stackoverflow.com/questions/927358/how-to-undo-the-last-commit
+
 git push $gitname/V1.00
 
 git clone $gitname/V1.00
