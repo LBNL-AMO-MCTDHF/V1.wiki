@@ -9,7 +9,7 @@
 
 TO DO LIST, ordered with respect to importance, most important first
 
-1) Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2).
+1) Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
 
     The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, included and
     excluded configurations for bra and ket.  Most of the matrix, and memory and disk space
