@@ -1,21 +1,23 @@
 
 .::
 
-*     ***\   *   *  *          *     *     *   ***     *     *   /***\  *****  ***\   *   *
-*     *   *  **  *  *         * *    **   **  *   *    **   **  *         *    *   *  *   *
-*     ***<   * * *  *     -- *   *   * * * *  *   * -- * * * *  *         *    *   *  *****
-*     *   *  *  **  *        *****   *  *  *  *   *    *  *  *  *         *    *   *  *   *
-****  ***/   *   *  *****    *   *   *     *   ***     *     *   \***/    *    ***/   *   *
+*     ***\   *   *  *          *     *     *   ***     *     *   /***\  *****  ***\   *   *  *****
+*     *   *  **  *  *         * *    **   **  *   *    **   **  *         *    *   *  *   *  *
+*     ***<   * * *  *     -- *   *   * * * *  *   * -- * * * *  *         *    *   *  *****  ****
+*     *   *  *  **  *        *****   *  *  *  *   *    *  *  *  *         *    *   *  *   *  *
+****  ***/   *   *  *****    *   *   *     *   ***     *     *   \***/    *    ***/   *   *  *
 
-TO-DO:  These are BIG-PICTURE or DIFFICULT to-do items.  Smaller or easier things go in issues.  But some may appear in both places, here, wiki TO-DO list AND issues.  Does that sound good?
+TO DO LIST, ordered with respect to importance, most important first
 
-Ordered wrt importance, most important first
+1) Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2).
 
-1) SINC DVR COMPLEX STRETCHING / SCALING !!!
+    The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, included and
+    excluded configurations for bra and ket.  Most of the matrix, and memory and disk space
+    used to store it, is superfluous.  We only need all configurations, included and excluded,
+    for either the bra or the ket index, not both.  A great acceleration in the matrix-vector
+    multiply routines for the A-vector propagation is in store.
 
-2) INTEL 3D MPI FFT !!!!  Or homebrew Intel 3D FFT + MPI Cooley-Tukey in z direction.  As opposed to 3x(Intel 1D FFT, all-to-all permutation of indices).
-
-4) NON-CUBE SINC DVR
+2) SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
 
 7) Unit testing program::
 
@@ -32,12 +34,8 @@ Ordered wrt importance, most important first
 
 10) Scalar terms in reduced Hamiltonian::
 
-    This will allow an alternative to improvednatflag, improvedfockflag or something
-    ummm something else I forget
 
-11)  OpenMP DGMRES::
 
-    put OpenMP directives in dgmres.f, dgmres-parallel.f, or others as appropriate
 
 
 
