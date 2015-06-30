@@ -19,27 +19,17 @@ TO DO LIST, ordered with respect to importance, most important first
 
 2) SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
 
-7) Unit testing program::
+3) Unit testing program::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH
 
-8) Test suite::
+4) Test suite::
 
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-9) Povray sinc dvr: goes along with (5), interpolation::
+5) Povray polyatomic
 
-10) Scalar terms in reduced Hamiltonian::
-
-
-
-
-
-
-
-
-
-
+6) Scalar terms in reduced Hamiltonian
