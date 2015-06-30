@@ -11,10 +11,11 @@ TO DO LIST, ordered with respect to importance, most important first
 
 1) Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
 
-    The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, included and
-    excluded configurations for bra and ket.  Most of the matrix, and memory and disk space
-    used to store it, is superfluous.  We only need all configurations, included and excluded,
-    for either the bra or the ket index, not both.  A great acceleration in the matrix-vector
+    The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, 
+    included and excluded configurations for bra and ket.  Most of the 
+    matrix, and memory and disk space used to store it, is superfluous.  We 
+    only need all configurations, included and excluded, for either the bra 
+    or the ket index, not both.  A great acceleration in the matrix-vector
     multiply routines for the A-vector propagation is in store.
 
 2) SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
