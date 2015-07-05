@@ -27,19 +27,21 @@ TO DO LIST, ordered with respect to importance, most important first
     broadcasted block, the one for the whichblock-th processor, and out(:)
     is the local block.
 
-2) SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
+3) Total MPI parallelization of A-vector (like orbitals with parorbsplit=3).  This would be done after (2) probably.  Right now we carry the whole A-vector around on processors, except for during the Krylov space routines blocklanczos and expoconfigprop that use parblockconfigmult_transpose and parconfigexpomult_transpose.  For large calculations, we want a mode (maybe hardwire this mode?) in which the A-vector is always distributed throughout the code.  Perhaps numconfig will then depend on processors, and a new variable totnumconfig can be introduced; or perhaps we can make do with the existing variables including botwalk, topwalk, and configsperproc.
 
-3) Unit testing program::
+4) SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
+
+5) Unit testing program::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH
 
-4) Test suite::
+6) Test suite::
 
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-5) Povray polyatomic
+7) Povray polyatomic
 
-6) Scalar terms in reduced Hamiltonian
+8) Scalar terms in reduced Hamiltonian
