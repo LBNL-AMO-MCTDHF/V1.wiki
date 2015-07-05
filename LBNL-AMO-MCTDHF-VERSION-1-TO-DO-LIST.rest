@@ -18,6 +18,15 @@ TO DO LIST, ordered with respect to importance, most important first
     or the ket index, not both.  A great acceleration in the matrix-vector
     multiply routines for the A-vector propagation is in store.
 
+2) SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose for A-vector multiplication::
+
+    Instead of gathering in(:) and calling sparseconfigmult_nompi(in,out)
+    where in is the total vector and out(:) is only the local block,
+    do SUMMA, i.e. repeatedly broadcast and call new routine
+    sparseconfigmult_oneblock(in,whichblock,out) where in(:) is the
+    broadcasted block, the one for the whichblock-th processor, and out(:)
+    is the local block.
+
 2) SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
 
 3) Unit testing program::
