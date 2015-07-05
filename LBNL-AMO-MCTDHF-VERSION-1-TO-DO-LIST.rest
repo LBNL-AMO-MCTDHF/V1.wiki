@@ -18,7 +18,7 @@ TO DO LIST, ordered with respect to importance, most important first
     or the ket index, not both.  A great acceleration in the matrix-vector
     multiply routines for the A-vector propagation is in store.
 
-2) SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose for A-vector multiplication::
+2) SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
 
     Instead of gathering in(:) and calling sparseconfigmult_nompi(in,out)
     where in is the total vector and out(:) is only the local block,
