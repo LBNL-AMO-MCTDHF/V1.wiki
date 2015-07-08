@@ -29,7 +29,7 @@ TO DO LIST, ordered with respect to importance, most important first
 
 3) Total MPI parallelization of A-vector (like orbitals with parorbsplit=3).  This would be done after (1) and (2).  Right now we carry the whole A-vector around on processors, except for during the Krylov space routines blocklanczos and expoconfigprop that use parblockconfigmult_transpose and parconfigexpomult_transpose.  For large calculations, we want a mode (maybe hardwire this mode?) in which the A-vector is always distributed throughout the code.  Perhaps numconfig will then depend on processors, and a new variable totnumconfig can be introduced; or perhaps we can make do with the existing variables including botwalk, topwalk, and configsperproc.
 
-4) Eliminate subroutine tdpotft.  Rely on numerical fourier transforms always, as in dipolesub, to define the fourier transform of the pulse.  Subroutine tdpotft is used by the flux subroutines (actions 15 16 17) and action 1, autosub, autocorrelation.  Implement numerical fourier transform of pulse, as in dipolesub, instead.
+4) Eliminate subroutine tdpotft.  Rely on numerical fourier transforms always, as in dipolesub, to define the fourier transform of the pulse.  Subroutine tdpotft is used by the flux subroutines (actions 15 16 17) and action 1, autosub, autocorrelation.  Implement numerical fourier transform of pulse, as in dipolesub, action 21, instead.
 
 5) SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
 
