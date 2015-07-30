@@ -9,7 +9,7 @@
 
 TO DO LIST, ordered with respect to importance, most important first
 
-1) Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
+1)a Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
 
     The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, 
     included and excluded configurations for bra and ket.  Most of the 
@@ -18,7 +18,7 @@ TO DO LIST, ordered with respect to importance, most important first
     or the ket index, not both.  A great acceleration in the matrix-vector
     multiply routines for the A-vector propagation is in store.
 
-1) SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
+1)b SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
 
     Instead of gathering in(:) and calling sparseconfigmult_nompi(in,out)
     where in(:) is the total vector and out(:) is only the local block,
@@ -27,7 +27,7 @@ TO DO LIST, ordered with respect to importance, most important first
     broadcasted block, the one for the whichblock-th processor, and out(:)
     is the local block.
 
-1) Total MPI parallelization of A-vector (like orbitals with parorbsplit=3).  This would be done after (1) and (2).  Right now we carry the whole A-vector around on processors, except for during the Krylov space routines blocklanczos and expoconfigprop that use parblockconfigmult_transpose and parconfigexpomult_transpose.  For large calculations, we want a mode (maybe hardwire this mode?) in which the A-vector is always distributed throughout the code.  Perhaps numconfig will then depend on processors, and a new variable totnumconfig can be introduced; or perhaps we can make do with the existing variables including botwalk, topwalk, and configsperproc.
+1)c Total MPI parallelization of A-vector (like orbitals with parorbsplit=3).  This would be done after 1.a and 1.b.  Right now we carry the whole A-vector around on processors, except for during the Krylov space routines blocklanczos and expoconfigprop that use parblockconfigmult_transpose and parconfigexpomult_transpose.  For large calculations, we want a mode (maybe hardwire this mode?) in which the A-vector is always distributed throughout the code.  Perhaps numconfig will then depend on processors, and a new variable totnumconfig can be introduced; or perhaps we can make do with the existing variables including botwalk, topwalk, and configsperproc.
 
 2) Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
