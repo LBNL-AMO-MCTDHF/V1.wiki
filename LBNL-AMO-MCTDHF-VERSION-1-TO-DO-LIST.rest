@@ -56,23 +56,27 @@ TO DO LIST, ordered with respect to importance, most important first
    third order polynomial in c, and dgexpthird() would be called for the numerical 
    integration.
 
-3. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)
+   . . . now programmed but not extensively tested.  see variable jacgmatthird
 
-4. Eliminate subroutine tdpotft.  Rely on numerical fourier transforms always, as in dipolesub, to define the fourier transform of the pulse.  Subroutine tdpotft is used by the flux subroutines (actions 15 16 17) and action 1, autosub, autocorrelation.  Implement numerical fourier transform of pulse, as in dipolesub, action 21, instead.
+3. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
 
-5. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
+4. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)
 
-6. Unit testing program::
+5. Eliminate subroutine tdpotft.  Rely on numerical fourier transforms always, as in dipolesub, to define the fourier transform of the pulse.  Subroutine tdpotft is used by the flux subroutines (actions 15 16 17) and action 1, autosub, autocorrelation.  Implement numerical fourier transform of pulse, as in dipolesub, action 21, instead.
+
+6. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
+
+7. Unit testing program::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH
 
-7) Test suite::
+8. Test suite::
 
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-8) Povray polyatomic
+9. Povray polyatomic
 
-9) Scalar terms in reduced Hamiltonian
+10. Scalar terms in reduced Hamiltonian
