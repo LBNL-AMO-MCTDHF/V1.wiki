@@ -9,6 +9,8 @@
 
 TO DO LIST, ordered with respect to importance, most important first
 
+0.  More expectation values in psistats.dat
+
 1a. Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
 
     The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, 
