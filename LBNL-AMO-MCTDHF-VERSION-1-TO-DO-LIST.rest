@@ -35,7 +35,7 @@ TO DO LIST, ordered with respect to importance, most important first
 
 4. C: Total MPI parallelization of A-vector (like orbitals with parorbsplit=3).  This would be done after 4A and 4B.  Right now we carry the whole A-vector around on processors, except for during the Krylov space routines blocklanczos and expoconfigprop that use parblockconfigmult_transpose and parconfigexpomult_transpose.  For large calculations, we want a mode (maybe hardwire this mode?) in which the A-vector is always distributed throughout the code.  Perhaps numconfig will then depend on processors, and a new variable totnumconfig can be introduced; or perhaps we can make do with the existing variables including botwalk, topwalk, and configsperproc.
 
-2. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
+5. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
    Relaxation with constraintflag=2 doesn't work very well; it's slow.  It must be done 
    with regular relaxation apparently, with a very small (0.05 atomic units) mean field
@@ -64,25 +64,25 @@ TO DO LIST, ordered with respect to importance, most important first
 
    . . . now programmed but not extensively tested.  see variable jacgmatthird
 
-3. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
+6. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
 
-4. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)
+7. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)
 
-5. Eliminate subroutine tdpotft.  Rely on numerical fourier transforms always, as in dipolesub, to define the fourier transform of the pulse.  Subroutine tdpotft is used by the flux subroutines (actions 15 16 17) and action 1, autosub, autocorrelation.  Implement numerical fourier transform of pulse, as in dipolesub, action 21, instead.
+8. Eliminate subroutine tdpotft.  Rely on numerical fourier transforms always, as in dipolesub, to define the fourier transform of the pulse.  Subroutine tdpotft is used by the flux subroutines (actions 15 16 17) and action 1, autosub, autocorrelation.  Implement numerical fourier transform of pulse, as in dipolesub, action 21, instead.
 
-6. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
+9. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
 
-7. Unit testing program::
+10. Unit testing program::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH
 
-8. Test suite::
+11. Test suite::
 
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-9. Povray polyatomic
+12. Povray polyatomic
 
-10. Scalar terms in reduced Hamiltonian
+13. Scalar terms in reduced Hamiltonian
