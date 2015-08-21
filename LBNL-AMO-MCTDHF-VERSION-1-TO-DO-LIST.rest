@@ -68,17 +68,15 @@ TO DO LIST, ordered with respect to importance, most important first
 
 7. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)
 
-8. Eliminate subroutine tdpotft.  Rely on numerical fourier transforms always, as in dipolesub, to define the fourier transform of the pulse.  Subroutine tdpotft is used by the flux subroutines (actions 15 16 17) and action 1, autosub, autocorrelation.  Implement numerical fourier transform of pulse, as in dipolesub, action 21, instead.
+8. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
 
-9. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
-
-10. Unit testing program::
+9. Unit testing program::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH
 
-11. Test suite::
+10. Test suite::
 
     small examples, actual MCTDHF calculations, 
     and automated check of the results
