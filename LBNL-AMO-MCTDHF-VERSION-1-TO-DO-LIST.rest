@@ -9,9 +9,13 @@
 
 TO DO LIST, ordered with respect to importance, most important first
 
-0.  More expectation values in psistats.dat
+1.  More expectation values in psistats.dat
 
-1a. Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
+2.  reinstate MCSCF-matel or create action for this purpose
+
+3.  Deprecate tdpotft (autocall, projeflux, electronflux) and use discrete Fourier transform always.  Fix all fourier transforms of E(t) accounting for the possibility of multiple pulses with different polarizations.
+
+4. A: Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
 
     The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, 
     included and excluded configurations for bra and ket.  Most of the 
