@@ -81,6 +81,6 @@ TO DO LIST, ordered with respect to importance, most important first
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-12. Povray polyatomic
+11. Povray polyatomic
 
-13. Scalar terms in reduced Hamiltonian
+12. Scalar terms in reduced Hamiltonian
