@@ -9,11 +9,15 @@
 
 TO DO LIST, ordered with respect to importance, most important first
 
-1.  More expectation values in psistats.dat
+1.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation)
 
-2.  reinstate MCSCF-matel or create action for this purpose
+2.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.
 
 3.  Deprecate tdpotft (autocall, projeflux, electronflux) and use discrete Fourier transform always to define E(omega).  Fix all fourier transforms of E(t) -> E(omega) accounting for the possibility of multiple pulses with different polarizations.
+
+4. We can improve the treatment of the A-vector, and accelerate the code.
+
+4. Z: FACTORIZE SPIN UP/SPIN DOWN?  Since our hamiltonian conserves spin, we could factorize the hamiltonian matrix into spin up and spin down parts.  Like what's done in biortho.f90.  Might give a big speed-up.
 
 4. A: Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
 
