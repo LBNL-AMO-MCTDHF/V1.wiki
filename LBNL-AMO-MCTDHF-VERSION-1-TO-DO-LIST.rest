@@ -11,7 +11,7 @@ TO DO LIST, ordered with respect to importance, most important first
 
 1.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation)
 
-2.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.
+2.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
 
 4. We can improve the treatment of the A-vector, and accelerate the code.
 
