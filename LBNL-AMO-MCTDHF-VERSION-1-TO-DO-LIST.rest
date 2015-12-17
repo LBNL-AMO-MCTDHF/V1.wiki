@@ -13,20 +13,16 @@ TO DO LIST, ordered with respect to importance, most important first
 
 2.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.
 
-3.  Deprecate tdpotft (autocall, projeflux, electronflux) and use discrete Fourier transform always to define E(omega).  Fix all fourier transforms of E(t) -> E(omega) accounting for the possibility of multiple pulses with different polarizations.
-
 4. We can improve the treatment of the A-vector, and accelerate the code.
 
 4. Z: FACTORIZE SPIN UP/SPIN DOWN?  Since our hamiltonian conserves spin, we could factorize the hamiltonian matrix into spin up and spin down parts.  Like what's done in biortho.f90.  Might give a big speed-up.
 
 4. A: Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
 
-    The walks arrays, e.g. doublewalks, are indexing the entire Hamiltonian, 
-    included and excluded configurations for bra and ket.  Most of the 
-    matrix, and memory and disk space used to store it, is superfluous.  We 
-    only need all configurations, included and excluded, for either the bra 
-    or the ket index, not both.  A great acceleration in the matrix-vector
-    multiply routines for the A-vector propagation is in store.
+   This has mostly been taken care of with derived type walktype, with separate 
+   config lists and walks for hamiltonian, biortho, and restricted configuration 
+   config list if applicable, 11/2015.  BUT STILL NEED TO IRON OUT MRESTRICTFLAG ETC.
+   FOR BIORTHO - DON'T USE MRESTRICTFLAG UGRESTRICTFLAG ETC.
 
 4. B: SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
 
@@ -37,7 +33,16 @@ TO DO LIST, ordered with respect to importance, most important first
     broadcasted block, the one for the whichblock-th processor, and out(:)
     is the local block.
 
-4. C: Total MPI parallelization of A-vector (like orbitals with parorbsplit=3).  This would be done after 4A and 4B.  Right now we carry the whole A-vector around on processors, except for during the Krylov space routines blocklanczos and expoconfigprop that use parblockconfigmult_transpose and parconfigexpomult_transpose.  For large calculations, we want a mode (maybe hardwire this mode?) in which the A-vector is always distributed throughout the code.  Perhaps numconfig will then depend on processors, and a new variable totnumconfig can be introduced; or perhaps we can make do with the existing variables including botwalk, topwalk, and configsperproc.
+    11/2015 - this has been attempted and due to irregular distribution of walks
+    per processor the summa algorithm wasn't gotten to work. See attempt with
+    variable sparseprime to redistribute configurations, to make walk distribution
+    more even and new variable configorder in derived type walktype to account
+    for this reordering.  NOW (before parconsplit.ne.0 attempt 12/2015) does
+    allgather, basically the same as before but now better with derived type
+    walktype, not communicating zeroes for restricted config space calculations.
+
+
+4. C: Total MPI parallelization of A-vector is hopefully ready to go (12/2015) with variable parconsplit.ne.0.  Programmed but not attempted, not debugged.  TO DO before v1.16.
 
 5. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
@@ -66,13 +71,13 @@ TO DO LIST, ordered with respect to importance, most important first
    third order polynomial in c, and dgexpthird() would be called for the numerical 
    integration.
 
-   . . . now programmed but not extensively tested.  see variable jacgmatthird
+   . . . now (summer 2015) programmed but not extensively tested.  see variable jacgmatthird
 
 6. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
 
 7. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)
 
-8. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.
+8. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX SCALE COULOMB OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK FOR O(N LOG N) SCALING.
 
 9. Unit testing program::
 
@@ -87,4 +92,4 @@ TO DO LIST, ordered with respect to importance, most important first
 
 11. Povray polyatomic
 
-12. Scalar terms in reduced Hamiltonian
+12. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock
