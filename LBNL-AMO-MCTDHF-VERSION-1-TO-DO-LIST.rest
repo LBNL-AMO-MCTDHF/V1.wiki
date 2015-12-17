@@ -22,7 +22,7 @@ TO DO LIST, ordered with respect to importance, most important first
    This has mostly been taken care of with derived type walktype, with separate 
    config lists and walks for hamiltonian, biortho, and restricted configuration 
    config list if applicable, 11/2015.  BUT STILL NEED TO IRON OUT MRESTRICTFLAG ETC.
-   FOR BIORTHO - DON'T USE MRESTRICTFLAG UGRESTRICTFLAG ETC.
+   FOR BIORTHO - DON'T USE MRESTRICTFLAG UGRESTRICTFLAG ETC.  SEE ISSUE 29 https://github.com/LBNL-AMO-MCTDHF/V1/issues/29
 
 4. B: SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
 
