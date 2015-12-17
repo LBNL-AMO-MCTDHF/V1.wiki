@@ -38,9 +38,12 @@ TO DO LIST, ordered with respect to importance, most important first
     per processor the summa algorithm wasn't gotten to work. See attempt with
     variable sparseprime to redistribute configurations, to make walk distribution
     more even and new variable configorder in derived type walktype to account
-    for this reordering.  NOW (before parconsplit.ne.0 attempt 12/2015) does
-    allgather, basically the same as before but now better with derived type
-    walktype, not communicating zeroes for restricted config space calculations.
+    for this reordering for sparseprime.ne.1.  NOW (before parconsplit.ne.0 
+    attempt 12/2015) does allgather, basically the same as before but now better 
+    with derived type walktype, not communicating zeroes for restricted config 
+    space calculations.  SOME CLEVERNESS COULD PERHAPS YIELD DIVIDENDS HERE... GET
+    SUMMA TO WORK, REORDERING AS WITH SPARSEPRIME.ne.0 OR IN OTHER WAY... or do
+    a factorization
 
 
 4. C: Total MPI parallelization of A-vector is hopefully ready to go (12/2015) with variable parconsplit.ne.0.  Programmed but not attempted, not debugged.  TO DO before v1.16.
