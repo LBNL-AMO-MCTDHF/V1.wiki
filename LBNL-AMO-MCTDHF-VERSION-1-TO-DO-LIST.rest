@@ -9,8 +9,7 @@
 
 TO DO LIST, ordered with respect to importance, most important first
 
-1.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation)
-
+1.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
 
 2.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
 
@@ -43,10 +42,9 @@ TO DO LIST, ordered with respect to importance, most important first
     with derived type walktype, not communicating zeroes for restricted config 
     space calculations.  SOME CLEVERNESS COULD PERHAPS YIELD DIVIDENDS HERE... GET
     SUMMA TO WORK, REORDERING AS WITH SPARSEPRIME.ne.0 OR IN OTHER WAY... or do
-    a factorization
+    a factorization or something, 4.Z above
 
-
-4. C: Total MPI parallelization of A-vector is hopefully ready to go (12/2015) with variable parconsplit.ne.0.  Programmed but not attempted, not debugged.  TO DO before v1.16.
+4. C: Total MPI parallelization of A-vector is hopefully ready to go (12/2015) with variable parconsplit.ne.0.  Programmed but not attempted, not debugged.  Debug parconsplit.ne.0 TO DO before v1.16.
 
 5. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
@@ -79,7 +77,7 @@ TO DO LIST, ordered with respect to importance, most important first
 
 6. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
 
-7. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)
+7. Photoionization and projected photoionization for polyatomic code (actions 15,16,17 for chmctdhf_sinc)  ISSUE 30 https://github.com/LBNL-AMO-MCTDHF/V1/issues/30
 
 8. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX SCALE COULOMB OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK FOR O(N LOG N) SCALING.
 
