@@ -12,11 +12,17 @@ TO DO LIST, in no particular order
 0.  Clean EXAMPLES-DEPOT from git history. . .  As of v1.16 12-2015 the EXAMPLES-DEPOT subdirectory has been split into its own repo.  The main repo .git file is now much larger than what the repo contains.  Much of the size of the main git repo is due to the EXAMPLES-DEPOT history.  If it is possible to clean all history of EXAMPLES-DEPOT from the main git repo, then this would be nice for house keeping.  Clean all history prior to its reinstatement as a dummy directory in commit https://github.com/LBNL-AMO-MCTDHF/V1/commit/6e5fc7e86608b94157c1e3594ac226a6326753ec
 
    devo 08:16:19 V1.0BETA.030315.INTELFFT]du -d 1   
+
    167576  ./.git
+
    35000   ./COMPDIRS
+
    8       ./EXAMPLES-DEPOT
+
    176     ./JOB_SETUP_SCRIPTS
+
    8272    ./MCTDH.SRC
+
    212656  .
 
 
