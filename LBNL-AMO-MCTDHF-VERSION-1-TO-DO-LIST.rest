@@ -36,8 +36,6 @@ TO DO LIST, in no particular order
     minimized.  So these options par_consplit.ne.0 and sparsesummaflag=2 are
     experimental at present.
 
-4. C: Total MPI parallelization of A-vector is hopefully ready to go (12/2015) with variable parconsplit.ne.0.  Programmed but not attempted, not debugged.  Debug parconsplit.ne.0 TO DO before v1.16.
-
 5. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
    Relaxation with constraintflag=2 doesn't work very well; it's slow.  It must be done 
