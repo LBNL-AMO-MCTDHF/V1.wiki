@@ -28,23 +28,13 @@ TO DO LIST, in no particular order
 
 4. B: SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
 
-    Instead of gathering in(:) and calling sparseconfigmult_nompi(in,out)
-    where in(:) is the total vector and out(:) is only the local block,
-    do SUMMA, i.e. repeatedly broadcast and call new routine
-    sparseconfigmult_oneblock(in,whichblock,out) where in(:) is the
-    broadcasted block, the one for the whichblock-th processor, and out(:)
-    is the local block.
-
-    11/2015 - this has been attempted and due to irregular distribution of walks
-    per processor the summa algorithm wasn't gotten to work. See attempt with
-    variable sparseprime to redistribute configurations, to make walk distribution
-    more even and new variable configorder in derived type walktype to account
-    for this reordering for sparseprime.ne.1.  NOW (before parconsplit.ne.0 
-    attempt 12/2015) does allgather, basically the same as before but now better 
-    with derived type walktype, not communicating zeroes for restricted config 
-    space calculations.  SOME CLEVERNESS COULD PERHAPS YIELD DIVIDENDS HERE... GET
-    SUMMA TO WORK, REORDERING AS WITH SPARSEPRIME.ne.0 OR IN OTHER WAY... or do
-    a factorization or something, 4.Z above
+    12-2015 - Done as best as I can with sparsesummaflag=2.  This option
+    is not faster than default sparsesummaflag=0.  The only reason to use
+    SUMMA and sparsesummaflag=2 is if par_consplit.ne.0 and you are trying to 
+    minimize memory.  But given that sparsesummaflag=2 is not accounted for in 
+    denmat.f90 and other files (see to-do item 0 above), memory is not yet
+    minimized.  So these options par_consplit.ne.0 and sparsesummaflag=2 are
+    experimental at present.
 
 4. C: Total MPI parallelization of A-vector is hopefully ready to go (12/2015) with variable parconsplit.ne.0.  Programmed but not attempted, not debugged.  Debug parconsplit.ne.0 TO DO before v1.16.
 
