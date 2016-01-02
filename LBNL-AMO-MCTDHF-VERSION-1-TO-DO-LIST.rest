@@ -9,7 +9,7 @@
 
 TO DO LIST, in no particular order
 
-0.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  See Issue 31:  https://github.com/LBNL-AMO-MCTDHF/V1/issues/31
+0.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  Hops mostly done; still need to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0)  See Issue 31:  https://github.com/LBNL-AMO-MCTDHF/V1/issues/31
 
 1.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
 
