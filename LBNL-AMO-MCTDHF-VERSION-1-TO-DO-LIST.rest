@@ -21,13 +21,12 @@ TO DO LIST, in no particular order
 
 4. B: SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
 
-    12-2015 - Done as best as I can with sparsesummaflag=2.  This option
-    is not faster than default sparsesummaflag=0.  The only reason to use
-    SUMMA and sparsesummaflag=2 is if par_consplit.ne.0 and you are trying to 
-    minimize memory.  But given that sparsesummaflag=2 is not accounted for in 
-    denmat.f90 and other files (see to-do item 0 above), memory is not yet
-    minimized.  So these options par_consplit.ne.0 and sparsesummaflag=2 are
-    experimental at present.
+    12-2015 - Still need to-do sparsesummaflag=2 in denmat.f90 and mean.f90.  Presently
+    sparsesummaflag=2 is not advantageous because it is not always used.  Option
+    sparsesummaflag=0 is default and fastest and is now working as best as I can get it.
+    par_consplit=1 is still advantageous with sparsesummaflag=0.  But with the additional
+    edits to denmat.f90, par_consplit=1 and sparsesummaflag=2 will be the way to make the
+    best use of memory.  See issue 31 https://github.com/LBNL-AMO-MCTDHF/V1/issues/31
 
 5. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
