@@ -9,17 +9,7 @@
 
 TO DO LIST, in no particular order
 
-0.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  Hops mostly done; still need to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0)  See Issue 31:  https://github.com/LBNL-AMO-MCTDHF/V1/issues/31
-
-1.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
-
-2.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
-
-4. We can improve the treatment of the A-vector, and accelerate the code.
-
-4. Z: FACTORIZE SPIN UP/SPIN DOWN?  Since our hamiltonian conserves spin, we could factorize the hamiltonian matrix into spin up and spin down parts.  Like what's done in biortho.f90.  Might give a big speed-up.
-
-4. B: SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
+0.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  Hops mostly done; still need to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0)  See Issue 31:  https://github.com/LBNL-AMO-MCTDHF/V1/issues/31::::
 
     12-2015 - Still need to-do sparsesummaflag=2 in denmat.f90 and mean.f90.  Presently
     sparsesummaflag=2 is not advantageous because it is not always used.  Option
@@ -27,6 +17,10 @@ TO DO LIST, in no particular order
     par_consplit=1 is still advantageous with sparsesummaflag=0.  But with the additional
     edits to denmat.f90, par_consplit=1 and sparsesummaflag=2 will be the way to make the
     best use of memory.  See issue 31 https://github.com/LBNL-AMO-MCTDHF/V1/issues/31
+
+1.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
+
+2.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
 
 5. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
