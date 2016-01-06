@@ -19,13 +19,6 @@ TO DO LIST, in no particular order
 
 4. Z: FACTORIZE SPIN UP/SPIN DOWN?  Since our hamiltonian conserves spin, we could factorize the hamiltonian matrix into spin up and spin down parts.  Like what's done in biortho.f90.  Might give a big speed-up.
 
-4. A: Effort wasted for restricted configuration space calculations (dfrestrictflag greater than zero, for constraintflag equals 1 or 2)::
-
-   This has mostly been taken care of with derived type walktype, with separate 
-   config lists and walks for hamiltonian, biortho, and restricted configuration 
-   config list if applicable, 11/2015.  BUT STILL NEED TO IRON OUT MRESTRICTFLAG ETC.
-   FOR BIORTHO - DON'T USE MRESTRICTFLAG UGRESTRICTFLAG ETC.  SEE ISSUE 29 https://github.com/LBNL-AMO-MCTDHF/V1/issues/29
-
 4. B: SUMMA (scalable universal matrix multiply like subroutine simple_summa) matvec using repeated broadcasts instead of allgather for parblockconfigmult_transpose, parconfigexpomult_transpose, and any other subroutines using sparseconfigmult_nompi, for A-vector multiplication::
 
     12-2015 - Done as best as I can with sparsesummaflag=2.  This option
