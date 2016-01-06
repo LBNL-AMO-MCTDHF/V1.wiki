@@ -9,7 +9,7 @@
 
 TO DO LIST, in no particular order
 
-0.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  Hops mostly done; still need to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0)  See Issue 31:  https://github.com/LBNL-AMO-MCTDHF/V1/issues/31::::
+0.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  Hops mostly done; still need to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0)  See Issue 31:  https://github.com/LBNL-AMO-MCTDHF/V1/issues/31::
 
     12-2015 - Still need to-do sparsesummaflag=2 in denmat.f90 and mean.f90.  Presently
     sparsesummaflag=2 is not advantageous because it is not always used.  Option
