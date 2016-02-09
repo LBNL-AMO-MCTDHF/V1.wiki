@@ -9,12 +9,12 @@
 
 TO DO LIST, in no particular order
 
-0.  Attempt to make psi-prime method (drivingflag=1) numerically stable.  With drivingproportion=0d0 
+0.  Attempt to make psi-prime method (drivingflag=1) numerically stable.  With drivingproportion=1d0 
     even.  DJH conjecture: if initial orbitals are natural orbitals of VPsi_0 (the driving term), then 
     the derivative of the orbitals at t=0, even if the norm of the wave function is zero, is finite, 
     otherwise it is infinite.  So if the orbitals are transformed to the highest occupied natorbs of 
-    VPsi before propagation begins, hopefully drivingflag=1 will be stable even with infinitesimal 
-    drivingproportion.
+    VPsi before propagation begins, hopefully drivingflag=1 will be stable even with drivingproportion
+    infinitesimally close to 1 (e.g. default 0.99999999999d0)
 
 1.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  Hops mostly done; still need to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0)::
 
