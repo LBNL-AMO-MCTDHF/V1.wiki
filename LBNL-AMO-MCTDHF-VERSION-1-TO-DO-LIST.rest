@@ -16,7 +16,7 @@ TO DO LIST, in no particular order
     VPsi before propagation begins, hopefully drivingflag=1 will be stable even with drivingproportion
     infinitesimally close to 1 (e.g. default 0.99999999999d0)
 
-1.  Do SUMMA and hops for electronflux.f90, dfconstrain.f90, denmat.f90, and mean.f90  Hops mostly done; still need to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0)::
+1.  Do SUMMA and hops for dfconstrain.f90, denmat.f90, and mean.f90.  Hops are done actually I think; still want to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0) in case it is ever fast enough to use or necessary to use::
 
     12-2015 - Still need to-do sparsesummaflag=2 in denmat.f90 and mean.f90.  Presently
     sparsesummaflag=2 is not advantageous because it is not always used.  Option
@@ -73,9 +73,9 @@ TO DO LIST, in no particular order
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-9. Povray polyatomic
+9. Plotting subroutines for sinc codes polyatomic and 1d -- regular plotting and also povray
 
-10. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock
+10. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock and enforcement of diagonal mean field operator like improvednatflag for enforcement of natural orbitals during relaxation.
 
 11.  Clean EXAMPLES-DEPOT from git history. . .  As of v1.16 12-2015 the EXAMPLES-DEPOT subdirectory has been split into its own repo.  The main repo .git file is now much larger than what the repo contains.  Much of the size of the main git repo is due to the EXAMPLES-DEPOT history.  If it is possible to clean all history of EXAMPLES-DEPOT from the main git repo, then this would be nice for house keeping.  Clean all history prior to its reinstatement as a dummy directory in commit https://github.com/LBNL-AMO-MCTDHF/V1/commit/6e5fc7e86608b94157c1e3594ac226a6326753ec
 
