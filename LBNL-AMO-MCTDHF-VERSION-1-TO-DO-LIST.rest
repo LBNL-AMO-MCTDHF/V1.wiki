@@ -13,7 +13,8 @@ TO DO LIST, in no particular order
     gauge and improve pulse subroutines in pulse.f90.  At high intensity we must account for the 
     direction of laser propagation, including the term in the Hamiltonian that effects radiation 
     pressure -- potential or vector potential term  depending on gauge, length, velocity, or 
-    propagation -- in that direction.  Velflag=0,1,2 for length, velocity, propagation.  Re-write 
+    propagation -- in that direction.  Velflag=0,1,2 for length, velocity, propagation, dipole 
+    approximation in the transverse and longitudinal (propagation) directions.  Re-write 
     pulsetypes 2,3,4 to be zero-displacement-only regardless of phaseshift for any omega and omega2.
     Laser pulses with displacement then will require an additional pulsetype.eq.1 pulse in the input.
     See how removing displacement affects the results of Domcke and complex Domcke methods for wave 
