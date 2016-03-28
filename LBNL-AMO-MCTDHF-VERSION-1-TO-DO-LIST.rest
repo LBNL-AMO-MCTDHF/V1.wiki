@@ -20,9 +20,9 @@ TO DO LIST, in no particular order
 
 2.  Implement Kvaal's Lindblad evolution equation extension of MCTDHF with absorbing boundary conditions
     [PRA 84 022511 (2011)].  This to-do item is funded under the Peder Sather grant now extending to
-    Jan 1 2017.  Which pays for the people who are working on it to go stay in Oslo, Norway by the 
-    way.  FYI.  It will allow accurate calculation of observables from multiply-ionizing systems and
-    also the discrimination of multiple ionization channels.  The implementation should be 
+    Jan 1 2017.  Which pays for the people who are working on it to go stay in Oslo, Norway to do the
+    collaboratin'.  FYI.  It will allow accurate calculation of observables from multiply-ionizing 
+    systems and also the discrimination of multiple ionization channels.  The implementation should be 
     straightforward, representing a mcscfnum-rank density matrix using the existing capabilities, and 
     implementing the driving term that provides the coupling from N to N-1, N-1 to N-2, etc. electron 
     representations using the machinery already implemented for drivingflag=1 (psi-prime method) and 
