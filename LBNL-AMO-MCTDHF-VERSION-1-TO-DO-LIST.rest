@@ -11,7 +11,7 @@ TO DO LIST, in no particular order
 
 1.  Implement Førre's propagation gauge [PRA 93, 013423 (2016)] and fully implement length and velocity
     gauge and improve pulse subroutines in pulse.f90.  At high intensity we must account for the 
-    direction of laser propagation by including the term in the Hamiltonian that effects radiation 
+    direction of laser propagation, including the term in the Hamiltonian that effects radiation 
     pressure -- potential or vector potential term  depending on gauge, length, velocity, or 
     propagation -- in that direction.  Velflag=0,1,2 for length, velocity, propagation.  Re-write 
     pulsetypes 2,3,4 to be zero-displacement-only regardless of phaseshift for any omega and omega2.
