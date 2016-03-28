@@ -23,13 +23,14 @@ TO DO LIST, in no particular order
     [PRA 84 022511 (2011)].  This to-do item is funded under the Peder Sather grant now extending to
     Jan 1 2017.  Which pays for the people who are working on it to go stay in Oslo, Norway to do the
     collaborating.  FYI.  It will allow accurate calculation of observables from multiply-ionizing 
-    systems and also the discrimination of multiple ionization channels.  The implementation should be 
-    straightforward, representing a mcscfnum-rank density matrix using the existing capabilities, and 
-    implementing the driving term that provides the coupling from N to N-1, N-1 to N-2, etc. electron 
-    representations using the machinery already implemented for drivingflag=1 (psi-prime method) and 
-    perhaps some machinery from action 23 as well.  Probably, make namelist variables psiprimeflag and 
-    lindbladflag, and make drivingflag an internal variable, remove it from namelist &parinp in favor of 
-    the new variables.
+    systems using small grids, and also the discrimination of multiple ionization channels.  The 
+    implementation should be straightforward, representing a mcscfnum-rank density matrix using the 
+    existing capabilities -- just as H.D. Meyer et al.'s MCTDH code can do -- and implementing the 
+    driving term that provides the coupling from N to N-1, N-1 to N-2, etc. electron representations 
+    using the machinery already implemented for drivingflag=1 (psi-prime method) and perhaps some 
+    machinery from action 23 as well.  Probably, make namelist variables psiprimeflag and lindbladflag, 
+    and make drivingflag an internal variable, remove it from namelist &parinp in favor of the new 
+    variables.
 
 3.  Attempt to make psi-prime method (drivingflag=1) numerically stable.  With drivingproportion=1d0 
     even.  DJH conjecture: if initial orbitals are natural orbitals of VPsi_0 (the driving term), then 
