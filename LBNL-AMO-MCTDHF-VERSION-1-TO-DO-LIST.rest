@@ -9,14 +9,34 @@
 
 TO DO LIST, in no particular order
 
-0.  Attempt to make psi-prime method (drivingflag=1) numerically stable.  With drivingproportion=1d0 
+1.  Implement Førre's propagation gauge [PRA 93, 013423 (2016)] and fully implement length and velocity
+    gauge and improve pulse subroutines in pulse.f90.  At high intensity we must account for the 
+    direction of laser propagation by including the term in the Hamiltonian that effects radiation 
+    pressure -- potential or vector potential term  depending on gauge, length, velocity, or 
+    propagation -- in that direction.  Re-write pulsetypes 2,3,4 to be zero-displacement-only regardless 
+    of phaseshift for any omega and omega2.  Laser pulses with displacement then will require an 
+    additional pulsetype.eq.1 pulse in the input.  See how removing displacement affects the results of 
+    Domcke and complex Domcke methods for wave mixing.
+
+2.  Implement Kvaal's Lindblad evolution equation extension of MCTDHF with absorbing boundary conditions
+    [PRA 84 022511 (2011)].  This to-do item is funded under the Peder Sather grant now extending to
+    Jan 1 2017.  It will allow accurate calculation of observables from multiply-ionizing systems and
+    also the discrimination of multiple ionization channels.  The implementation should be 
+    straightforward, representing a mcscfnum-rank density matrix using the existing capabilities, and 
+    implementing the driving term that provides the coupling from N to N-1, N-1 to N-2, etc. electron 
+    representations using the machinery already implemented for drivingflag=1 (psi-prime method) and 
+    perhaps some machinery from action 23 as well.  Probably, make namelist variables psiprimeflag and 
+    lindbladflag, and make drivingflag an internal variable, remove it from namelist &parinp in favor of 
+    the new variables.
+
+3.  Attempt to make psi-prime method (drivingflag=1) numerically stable.  With drivingproportion=1d0 
     even.  DJH conjecture: if initial orbitals are natural orbitals of VPsi_0 (the driving term), then 
     the derivative of the orbitals at t=0, even if the norm of the wave function is zero, is finite, 
     otherwise it is infinite.  So if the orbitals are transformed to the highest occupied natorbs of 
     VPsi before propagation begins, hopefully drivingflag=1 will be stable even with drivingproportion
     infinitesimally close to 1 (e.g. default 0.99999999999d0)
 
-1.  Do SUMMA and hops for dfconstrain.f90, denmat.f90, and mean.f90.  Hops are done actually I think; still want to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0) in case it is ever fast enough to use or necessary to use::
+4.  Do SUMMA and hops for dfconstrain.f90, denmat.f90, and mean.f90.  Hops are done actually I think; still want to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0) in case it is ever fast enough to use or necessary to use::
 
     12-2015 - Still need to-do sparsesummaflag=2 in denmat.f90 and mean.f90.  Presently
     sparsesummaflag=2 is not advantageous because it is not always used.  Option
@@ -25,11 +45,11 @@ TO DO LIST, in no particular order
     edits to denmat.f90, par_consplit=1 and sparsesummaflag=2 will be the way to make the
     best use of memory.  See issue 31 https://github.com/LBNL-AMO-MCTDHF/V1/issues/31
 
-2.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
+5.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
 
-3.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
+6.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
 
-4. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
+7. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
    Relaxation with constraintflag=2 doesn't work very well; it's slow.  It must be done 
    with regular relaxation apparently, with a very small (0.05 atomic units) mean field
@@ -58,26 +78,26 @@ TO DO LIST, in no particular order
 
    . . . now (summer 2015) programmed but not extensively tested.  see variable jacgmatthird
 
-5. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
+8. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
 
-6. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX SCALE COULOMB OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK FOR O(N LOG N) SCALING.
+9. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX SCALE COULOMB OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK FOR O(N LOG N) SCALING.
 
-7. Unit testing program::
+10. Unit testing program::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH
 
-8. Test suite::
+11. Test suite::
 
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-9. Plotting subroutines for sinc codes polyatomic and 1d -- regular plotting and also povray
+12. Plotting subroutines for sinc codes polyatomic and 1d -- regular plotting and also povray.  Additional plotting capabilities especially plotting cuts of the density and orbitals for sinc dvr and perhaps also atom/diatom, and plotting the change in the density not the density for all representations in order to more easily see things like the depletion of population in core orbitals.  Cross-listed as issue 17 :: https://github.com/LBNL-AMO-MCTDHF/V1/issues/17
 
-10. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock and enforcement of diagonal mean field operator like improvednatflag for enforcement of natural orbitals during relaxation.
+13. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock and enforcement of diagonal mean field operator like improvednatflag for enforcement of natural orbitals during relaxation.
 
-11.  Clean EXAMPLES-DEPOT from git history. . .  As of v1.16 12-2015 the EXAMPLES-DEPOT subdirectory has been split into its own repo.  The main repo .git file is now much larger than what the repo contains.  Much of the size of the main git repo is due to the EXAMPLES-DEPOT history.  If it is possible to clean all history of EXAMPLES-DEPOT from the main git repo, then this would be nice for house keeping.  Clean all history prior to its reinstatement as a dummy directory in commit https://github.com/LBNL-AMO-MCTDHF/V1/commit/6e5fc7e86608b94157c1e3594ac226a6326753ec
+14.  Clean EXAMPLES-DEPOT from git history. . .  As of v1.16 12-2015 the EXAMPLES-DEPOT subdirectory has been split into its own repo.  The main repo .git file is now much larger than what the repo contains.  Much of the size of the main git repo is due to the EXAMPLES-DEPOT history.  If it is possible to clean all history of EXAMPLES-DEPOT from the main git repo, then this would be nice for house keeping.  Clean all history prior to its reinstatement as a dummy directory in commit https://github.com/LBNL-AMO-MCTDHF/V1/commit/6e5fc7e86608b94157c1e3594ac226a6326753ec
 
    devo 08:16:19 V1.0BETA.030315.INTELFFT]du -d 1   
 
