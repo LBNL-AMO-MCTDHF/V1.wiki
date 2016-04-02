@@ -9,6 +9,13 @@
 
 TO DO LIST, in no particular order
 
+0.  Option for orbitals and A-vector simultaneously.  With many processors the orbitals are calculated 
+    redundantly, with MPI among blocks of nspf (nspf = number of orbitals) processors.  With synchronization
+    there is absolutely no need to do this (have every processor call subroutine propspfs) I don't think.  
+    We should implement the option to use nspf processors for orbitals, and nprocs-nspf processors for 
+    A-vector, doing the 2- or 3-step predictor/corrector scheme in prop.f90 calculating orbitals and 
+    A-vector simultaneously for each step, to obtain a modest speed-up, at most a factor of two.
+
 1.  Implement Førre's propagation gauge [PRA 93, 013423 (2016)] and fully implement length and velocity
     gauge and improve pulse subroutines in pulse.f90.  At high intensity we must account for the 
     direction of laser propagation, including the term in the Hamiltonian that effects radiation 
