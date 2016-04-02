@@ -91,7 +91,7 @@ TO DO LIST, in no particular order
 
 8. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
 
-9. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX SCALE COULOMB OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK FOR O(N LOG N) SCALING.
+9. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX SCALE COULOMB OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK FOR O(N LOG N) SCALING.  QUATERNION STRAIGHT SCALING MIGHT SOLVE THIS PROBLEM (see http://danhax.us/Research/LBNL-AMO-MCTDHF_files/LBNL-AMO-MCTDHF-information.pdf)
 
 10. Unit testing program::
 
