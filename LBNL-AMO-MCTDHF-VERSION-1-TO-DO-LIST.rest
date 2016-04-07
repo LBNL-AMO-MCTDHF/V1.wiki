@@ -9,18 +9,7 @@
 
 TO DO LIST, with some of the more important items first
 
-1.  Implement Førre's propagation gauge [PRA 93, 013423 (2016)] and fully implement length and velocity
-    gauge and improve pulse subroutines in pulse.f90.  At high intensity we must account for the 
-    direction of laser propagation, including the term in the Hamiltonian that effects radiation 
-    pressure -- potential or vector potential term  depending on gauge, length, velocity, or 
-    propagation -- in that direction.  Velflag=0,1,2 for length, velocity, propagation, dipole 
-    approximation in the transverse and longitudinal (propagation) directions.  Re-write 
-    pulsetypes 2,3,4 to be zero-displacement-only regardless of phaseshift for any omega and omega2.
-    Laser pulses with displacement then will require an additional pulsetype.eq.1 pulse in the input.
-    See how removing displacement affects the results of Domcke and complex Domcke methods for wave 
-    mixing.
-
-2.  Implement Kvaal's Lindblad evolution equation extension of MCTDHF with absorbing boundary conditions
+1.  Implement Kvaal's Lindblad evolution equation extension of MCTDHF with absorbing boundary conditions
     [PRA 84 022511 (2011)].  This to-do item is funded under the Peder Sather grant now extending to
     Jan 1 2017.  Which pays for the people who are working on it to go stay in Oslo, Norway to do the
     collaborating.  FYI.  It will allow accurate calculation of observables from multiply-ionizing 
@@ -32,6 +21,17 @@ TO DO LIST, with some of the more important items first
     machinery from action 23 as well.  Probably, make namelist variables psiprimeflag and lindbladflag, 
     and make drivingflag an internal variable, remove it from namelist &parinp in favor of the new 
     variables.
+
+2.  Implement Førre's propagation gauge [PRA 93, 013423 (2016)] and fully implement length and velocity
+    gauge and improve pulse subroutines in pulse.f90.  At high intensity we must account for the 
+    direction of laser propagation, including the term in the Hamiltonian that effects radiation 
+    pressure -- potential or vector potential term  depending on gauge, length, velocity, or 
+    propagation -- in that direction.  Velflag=0,1,2 for length, velocity, propagation, dipole 
+    approximation in the transverse and longitudinal (propagation) directions.  Re-write 
+    pulsetypes 2,3,4 to be zero-displacement-only regardless of phaseshift for any omega and omega2.
+    Laser pulses with displacement then will require an additional pulsetype.eq.1 pulse in the input.
+    See how removing displacement affects the results of Domcke and complex Domcke methods for wave 
+    mixing.
 
 3. Add rotation to diatomic code and maybe polyatomic: It is pretty straightforward to add the rotational degree of freedom for the diatomic code.  We want to be able to do roelectronic calculations, rotation and electrons but no vibration.  This might be an accurate and useful method for some applications involving THz + UV for instance.  The operators required for diatomic are already programmed in the brute force 7D diatomic code and can be easily ported -- some of what's needed for these operators is in lpm.f90 I think; the operators required for polyatomic, in Cartesian coordinates, are easy to implement; and the required edits to implement the terms in the Hamiltonian in the code (the Coriolis terms, particularly, that's the hard part of editing the main code) are now as easy as they can possibly be.  Issue 36 https://github.com/LBNL-AMO-MCTDHF/V1/issues/36
 
