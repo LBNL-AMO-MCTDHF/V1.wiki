@@ -33,7 +33,7 @@ TO DO LIST, with some of the more important items first
     See how removing displacement affects the results of Domcke and complex Domcke methods for wave 
     mixing.
 
-3. Add rotation to diatomic code: It is straightforward to add the rotational degree of freedom for the diatomic code.  The operators required for diatomic are already programmed in the brute force 7D diatomic code and can be easily ported -- some of what's needed for these operators is in lpm.f90 I think; and the required edits to implement the terms in the Hamiltonian and mean field (in particular, the Coriolis terms) in the code are pretty easy.  Will enable study of light-induced-conical-intersection effects.  Issue 36 https://github.com/LBNL-AMO-MCTDHF/V1/issues/36
+3. Add rotation to diatomic code: It is straightforward to add the rotational degree of freedom for the diatomic code.  The operators required for diatomic are already programmed in the brute force 7D diatomic code and can be easily ported -- some of what's needed for these operators is in lpm.f90; and the required edits to implement the terms in the Hamiltonian and mean field (in particular, the Coriolis terms) in the code are pretty easy.  Will enable study of light-induced-conical-intersection effects.  Issue 36 https://github.com/LBNL-AMO-MCTDHF/V1/issues/36
 
 4. Periodic boundary conditions internuclear variable: Periodic boundary conditions in the coordinate R, used instead for the coordinate time, will allow calculations of fixed-nuclei Floquet states for all coordinate systems.  Easy to do.  Issue 35 https://github.com/LBNL-AMO-MCTDHF/V1/issues/35
 
