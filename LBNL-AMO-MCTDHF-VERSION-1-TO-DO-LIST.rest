@@ -35,20 +35,22 @@ TO DO LIST, with some of the more important items first
     See how removing displacement affects the results of Domcke and complex Domcke methods for wave 
     mixing.
 
-3. Add rotation to diatomic code: It is straightforward to add the rotational degree of freedom for the diatomic code.  The operators required for diatomic are already programmed in the brute force 7D diatomic code and can be easily ported -- most of what's needed for these operators is already in lpm.f90 -- and the required edits to implement the terms in the Hamiltonian and mean field (in particular, the Coriolis terms) in the code are pretty easy.  Will enable study of light-induced-conical-intersection effects.  Issue 36 https://github.com/LBNL-AMO-MCTDHF/V1/issues/36
+3. Add rotation to diatomic code: Adding the rotational degree of freedom for the diatomic code is a very interesting problem.  The operators required for diatomic are already programmed in the brute force 7D diatomic code and can be easily ported -- most of what's needed for these operators is already in lpm.f90.  The best implementation probably employs a higher level of parallelism.  This would enable study of many phenomena directly.  Issue 36 https://github.com/LBNL-AMO-MCTDHF/V1/issues/36
 
-4. Periodic boundary conditions internuclear variable: Periodic boundary conditions in the coordinate R, used instead for the coordinate time, will allow calculations of fixed-nuclei Floquet states for all coordinate systems.  Easy to do.  Issue 35 https://github.com/LBNL-AMO-MCTDHF/V1/issues/35
+4. QR Decomposition blocklanczos: The best implementation of blocklanczos uses a QR decomposition to obtain beta and the next block of lanczos vectors simultaneously, and this should be done in the code.  With my gramschmidts, precision is lost.
 
-5. Periodic boundary conditions for electrons sinc DVR: Implementing periodic boundary conditions can be done very easily and will allow some calculations of things like a unit diamond cell.  The kinetic energy matrix must change (add a flag to subroutine sincdvr and implement the periodic KE there) and the manner in which the 3D kinetic energy matrix is inverted must also change (instead of subroutine getinverse, just invert the triple circulant KE matrix directly using fourier transforms).  I think that's right -- just inverting the KE matrix to be used for a calculation with periodic boundary conditions will give the coulomb operator needed for that calculation.  Is there also a constant term that needs to be added?  Issue 34 https://github.com/LBNL-AMO-MCTDHF/V1/issues/34
+5. Periodic boundary conditions internuclear variable: Periodic boundary conditions in the coordinate R, used instead for the coordinate time, will allow calculations of fixed-nuclei Floquet states for all coordinate systems.  Easy to do.  Issue 35 https://github.com/LBNL-AMO-MCTDHF/V1/issues/35
 
-6.  Attempt to make psi-prime method (drivingflag=1) numerically stable.  With drivingproportion=1d0 
+6. Periodic boundary conditions for electrons sinc DVR: Implementing periodic boundary conditions can be done very easily and will allow some calculations of things like a unit diamond cell.  The kinetic energy matrix must change (add a flag to subroutine sincdvr and implement the periodic KE there) and the manner in which the 3D kinetic energy matrix is inverted must also change (instead of subroutine getinverse, just invert the triple circulant KE matrix directly using fourier transforms).  I think that's right -- just inverting the KE matrix to be used for a calculation with periodic boundary conditions will give the coulomb operator needed for that calculation.  Is there also a constant term that needs to be added?  Issue 34 https://github.com/LBNL-AMO-MCTDHF/V1/issues/34
+
+7.  Attempt to make psi-prime method (drivingflag=1) numerically stable.  With drivingproportion=1d0 
     even.  DJH conjecture: if initial orbitals are natural orbitals of VPsi_0 (the driving term), then 
     the derivative of the orbitals at t=0, even if the norm of the wave function is zero, is finite, 
     otherwise it is infinite.  So if the orbitals are transformed to the highest occupied natorbs of 
     VPsi before propagation begins, hopefully drivingflag=1 will be stable even with drivingproportion
     infinitesimally close to 1 (e.g. default 0.99999999999d0)
 
-7.  Do SUMMA and hops for dfconstrain.f90, denmat.f90, and mean.f90.  Hops are done actually I think; still want to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0) in case it is ever fast enough to use or necessary to use::
+8.  Do SUMMA and hops for dfconstrain.f90, denmat.f90, and mean.f90.  Hops are done actually I think; still want to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0) in case it is ever fast enough to use or necessary to use::
 
     12-2015 - Still need to-do sparsesummaflag=2 in denmat.f90 and mean.f90.  Presently
     sparsesummaflag=2 is not advantageous because it is not always used.  Option
@@ -57,11 +59,11 @@ TO DO LIST, with some of the more important items first
     edits to denmat.f90, par_consplit=1 and sparsesummaflag=2 will be the way to make the
     best use of memory.  See issue 31 https://github.com/LBNL-AMO-MCTDHF/V1/issues/31
 
-8.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
+9.  More expectation values in psistats.dat (now action=25) and more expectation values and stuff in finalstats.dat (for relaxation).
 
-9.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
+10.  reinstate MCSCF-matel or create action for this purpose.  In addition to the info in finalstats.dat, produced at the end of a relaxation run, we want to be able to read in wave functions from different relaxation runs (or any kind of run) from spfs.bin and avector.bin files and compute matrix elements among them.  ISSUE 25 https://github.com/LBNL-AMO-MCTDHF/V1/issues/25
 
-10. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
+11. Alternate definition of Jacobian (subroutine jacoperate) for restricted configuration space (constraintflag.ne.0) calculations::
 
    Relaxation with constraintflag=2 doesn't work very well; it's slow.  It must be done 
    with regular relaxation apparently, with a very small (0.05 atomic units) mean field
@@ -90,26 +92,26 @@ TO DO LIST, with some of the more important items first
 
    . . . now (summer 2015) programmed but not extensively tested.  see variable jacgmatthird
 
-11. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
+12. TOTALVIEW DEBUGGER.  DJH has not gotten up to speed with Totalview parallel debugger.  Available on Lawrencium and NERSC.  Only brief attempts made on NERSC.  Needs to be incorporated into makefile.  
 
-12. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX-SCALE THE TWO-ELECTRON OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK to construct the potential due to a density WITH O(N LOG N) SCALING.  QUATERNION STRAIGHT SCALING MIGHT SOLVE THIS PROBLEM (see http://danhax.us/Research/LBNL-AMO-MCTDHF_files/LBNL-AMO-MCTDHF-information.pdf)
+13. SINC DVR COMPLEX STRETCHING / SCALING for Coulomb operator.  The smooth exterior scaling already implemented does not scale the Coulomb operator, only the kinetic energy and dipole operators.  WE DO NOT KNOW HOW TO COMPLEX-SCALE THE TWO-ELECTRON OPERATOR, IN ANY USEFUL APPROXIMATION, AND STILL USE TOEPLITZ TRICK to construct the potential due to a density WITH O(N LOG N) SCALING.  QUATERNION STRAIGHT SCALING MIGHT SOLVE THIS PROBLEM (see http://danhax.us/Research/LBNL-AMO-MCTDHF_files/LBNL-AMO-MCTDHF-information.pdf)
 
-13. Unit testing program::
+14. Unit testing program::
 
     a .f90 program compiled along with chmctdhf_XXX, 
     chunittest_sinc punittest_atom, etc. perhaps.
     That's my thinking -- DJH
 
-14. Test suite::
+15. Test suite::
 
     small examples, actual MCTDHF calculations, 
     and automated check of the results
 
-15. Plotting subroutines for sinc codes polyatomic and 1d -- regular plotting and also povray.  Additional plotting capabilities especially plotting cuts of the density and orbitals for sinc dvr and perhaps also atom/diatom, and plotting the change in the density not the density for all representations in order to more easily see things like the depletion of population in core orbitals.  Cross-listed as issue 17 :: https://github.com/LBNL-AMO-MCTDHF/V1/issues/17
+16. Plotting subroutines for sinc codes polyatomic and 1d -- regular plotting and also povray.  Additional plotting capabilities especially plotting cuts of the density and orbitals for sinc dvr and perhaps also atom/diatom, and plotting the change in the density not the density for all representations in order to more easily see things like the depletion of population in core orbitals.  Cross-listed as issue 17 :: https://github.com/LBNL-AMO-MCTDHF/V1/issues/17
 
-16. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock and enforcement of diagonal mean field operator like improvednatflag for enforcement of natural orbitals during relaxation.
+17. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock and enforcement of diagonal mean field operator like improvednatflag for enforcement of natural orbitals during relaxation.
 
-17.  Clean EXAMPLES-DEPOT from git history. . .  As of v1.16 12-2015 the EXAMPLES-DEPOT subdirectory has been split into its own repo.  The main repo .git file is now much larger than what the repo contains.  Much of the size of the main git repo is due to the EXAMPLES-DEPOT history.  If it is possible to clean all history of EXAMPLES-DEPOT from the main git repo, then this would be nice for house keeping.  Clean all history prior to its reinstatement as a dummy directory in commit https://github.com/LBNL-AMO-MCTDHF/V1/commit/6e5fc7e86608b94157c1e3594ac226a6326753ec
+18.  Clean EXAMPLES-DEPOT from git history. . .  As of v1.16 12-2015 the EXAMPLES-DEPOT subdirectory has been split into its own repo.  The main repo .git file is now much larger than what the repo contains.  Much of the size of the main git repo is due to the EXAMPLES-DEPOT history.  If it is possible to clean all history of EXAMPLES-DEPOT from the main git repo, then this would be nice for house keeping.  Clean all history prior to its reinstatement as a dummy directory in commit https://github.com/LBNL-AMO-MCTDHF/V1/commit/6e5fc7e86608b94157c1e3594ac226a6326753ec
 
    devo 08:16:19 V1.0BETA.030315.INTELFFT]du -d 1   
 
