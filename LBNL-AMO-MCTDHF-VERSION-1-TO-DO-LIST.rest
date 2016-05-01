@@ -37,7 +37,7 @@ TO DO LIST, with some of the more important items first
 
 3. Add rotation to diatomic code: Adding the rotational degree of freedom for the diatomic code is a very interesting problem.  The operators required for diatomic are already programmed in the brute force 7D diatomic code and can be easily ported -- most of what's needed for these operators is already in lpm.f90.  The best implementation probably employs a higher level of parallelism.  This would enable study of many phenomena directly.  Issue 36 https://github.com/LBNL-AMO-MCTDHF/V1/issues/36
 
-4. QR Decomposition blocklanczos: The best implementation of blocklanczos uses a QR decomposition to obtain beta and the next block of lanczos vectors simultaneously, and this should be done in the code.  With my gramschmidts, precision is lost.
+4. QR Decomposition blocklanczos: The best implementation of blocklanczos uses a QR decomposition to obtain beta and the next block of lanczos vectors simultaneously, and this should be done in the code with BLAS subroutines ZGEQRF/DGEQRF.  With my gramschmidts, precision is lost.
 
 5. Periodic boundary conditions internuclear variable: Periodic boundary conditions in the coordinate R, used instead for the coordinate time, will allow calculations of fixed-nuclei Floquet states for all coordinate systems.  Easy to do.  Issue 35 https://github.com/LBNL-AMO-MCTDHF/V1/issues/35
 
