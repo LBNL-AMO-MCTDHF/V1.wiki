@@ -50,7 +50,7 @@ TO DO LIST, with some of the more important items first
     VPsi before propagation begins, hopefully drivingflag=1 will be stable even with drivingproportion
     infinitesimally close to 1 (e.g. default 0.99999999999d0)
 
-8.  Do SUMMA and hops for dfconstrain.f90, denmat.f90, and mean.f90.  Hops are done actually I think; still want to do SUMMA (sparsesummaflag=2 option with par_consplit.ne.0) in case it is ever fast enough to use or necessary to use::
+8.  Avoid allgather for dfconstrain.f90, denmat.f90, and mean.f90.  (Implement sparsesummaflag=2 option with par_consplit.ne.0 for these subroutines instead) ::
 
     12-2015 - Still need to-do sparsesummaflag=2 in denmat.f90 and mean.f90.  Presently
     sparsesummaflag=2 is not advantageous because it is not always used.  Option
