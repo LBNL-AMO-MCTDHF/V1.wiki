@@ -1,7 +1,7 @@
 
 Advice - set OMP_NUM_THREADS and use process/thread affinity options if available.
 
-Examples:
+Users, please go ahead and edit this wiki and add to these examples:
 
 #lawrencium 3 nodes
 
