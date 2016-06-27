@@ -9,7 +9,7 @@
 
 TO DO LIST, with some of the more important items first
 
-00.  Implement Davidson diagonalization as the followflag=1 option
+Q.  Implement Davidson diagonalization as the followflag=1 option
 
 0.  More symmetry options for all versions atomic, diatomic, polyatomic:  Presently you can specify the initial orbital symmmetry for atoms and diatoms with spfugvals and spfmvals and either enforce that symmetry or not enforce it for the calculation.  We would like an option to detect orbital symmetry, without specifying it, and then enforce it for the calculation.  This feature is very easy to add to the atomic and diatomic codes.  It would make it easier to calculate excited states.  We also would like to generalize the symmetry routines in the main code and project directories and then add symmetry restrictions to the polyatomic code.  We would like to be able to enforce parity (ugrestrictval and spfugvals) and also reflection symmetries for the polyatomic orbitals and wave function.  Implementing orbcompact.ne.0 for polyatomic (subroutines spfs_expand spfs_compact) is not needed and probably would be counterproductive.  The main thing is to implement subroutine apply_spf_constraints for polyatomic.  The logic should probably be changed somewhat: now in the main code, the parity restrictions require the corresponding m-restriction, and m-values don't need to be implemented for polyatomic.  Make namelist variables spfmrestrict, spfxrestrict, spfyrestrict, spfzrestrict, spfugrestrict, and make spfrestrictflag internal, to be set nonzero if any of the namelist variables are nonzero.
 
