@@ -113,8 +113,6 @@ TO DO LIST, with some of the more important items first
 
 16. Plotting subroutines for sinc codes polyatomic and 1d -- regular plotting and also povray.  Additional plotting capabilities especially plotting cuts of the density and orbitals for sinc dvr and perhaps also atom/diatom, and plotting the change in the density not the density for all representations in order to more easily see things like the depletion of population in core orbitals.  Cross-listed as issue 17 :: https://github.com/LBNL-AMO-MCTDHF/V1/issues/17
 
-17. Scalar terms in reduced Hamiltonian for e.g. accurate orbital eigenvalues for Hartree Fock and enforcement of diagonal mean field operator like improvednatflag for enforcement of natural orbitals during relaxation.
-
 18.  Clean EXAMPLES-DEPOT from git history. . .  As of v1.16 12-2015 the EXAMPLES-DEPOT subdirectory has been split into its own repo.  The main repo .git file is now much larger than what the repo contains.  Much of the size of the main git repo is due to the EXAMPLES-DEPOT history.  If it is possible to clean all history of EXAMPLES-DEPOT from the main git repo, then this would be nice for house keeping.  Clean all history prior to its reinstatement as a dummy directory in commit https://github.com/LBNL-AMO-MCTDHF/V1/commit/6e5fc7e86608b94157c1e3594ac226a6326753ec
 
    devo 08:16:19 V1.0BETA.030315.INTELFFT]du -d 1   
